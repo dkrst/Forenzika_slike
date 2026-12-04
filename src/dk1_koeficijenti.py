@@ -32,7 +32,7 @@ slika.save("WORK/korak1.jpg", qtables=[[Q] * 64], subsampling=0)
 print("slika %d x %d, spremljena s ravnomjernom tablicom Q = %d"
       % (slika.width, slika.height, Q))
 
-from kvantizacijske_tablice import kvantizacijske tablice
+from kvantizacijske_tablice import kvantizacijske_tablice
 kvantizacijske_tablice('WORK/korak1.jpg')
 
 # --- 2. procitajmo sto je zapisano u datoteci --------------------------
