@@ -20,8 +20,6 @@ Pokretanje:
 
 import numpy as np
 import jpeglib
-import matplotlib
-matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from PIL import Image
 from skimage import color, data
@@ -74,3 +72,23 @@ inverzni DCT, zaokruzivanje na cijele brojeve i odsijecanje u raspon
 [0, 255], pa se pokoja vrijednost razmaze i u zabranjeni stupac."""
       % (Q1 // Q2, Q1, Q2))
 
+# --- slika -------------------------------------------------------------
+
+fig, (a, b) = plt.subplots(1, 2, figsize=(11, 4), sharey=True)
+for os_, h, naslov in ((a, h1, "jednom (Q2 = %d)" % Q2),
+                       (b, h2, "dvaput (Q1 = %d, pa Q2 = %d)" % (Q1, Q2))):
+    os_.bar(range(len(h)), np.maximum(h, 0.5), color="#6c60b0")
+    os_.set_yscale("log")          # inace nulti stupac zagusi prikaz
+    os_.set_title(naslov)
+    os_.set_xlabel("$|$AC koeficijent$|$")
+    os_.set_xticks(range(len(h)))
+    for strana in ("top", "right"):
+        os_.spines[strana].set_visible(False)
+
+a.set_ylabel("broj koeficijenata (log)")
+fig.tight_layout()
+fig.savefig("WORK/dk2_histogram.png", dpi=130)
+print("\nzapisano: dk2_histogram.png")
+
+# Ne radi ako ste na server spojeni sa ssh - nema di prikazat
+plt.show()
