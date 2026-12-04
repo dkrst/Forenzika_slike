@@ -34,4 +34,4 @@ def kvantizacijske_tablice(putanja_do_slike):
 
 if __name__ == "__main__":
     # Zamijeni 'primjer.jpg' putanjom do svoje JPEG slike
-    izvuci_kvantizacijske_tablice("primjer.jpg")
+    kvantizacijske_tablice("WORK/DSC_2326.JPG")
